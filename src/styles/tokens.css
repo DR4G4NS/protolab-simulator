@@ -1,0 +1,256 @@
+/* ============================================================================
+   ProtoLab Design System Tokens — Precision Breadboard Engineering (design.md)
+   Philosophy: Technical Minimalism & High-Contrast Monochrome Instrument HUD
+   Elevation:  Pure Tonal Layering + Crisp 1px Borders ONLY (ZERO drop shadows)
+   Shapes:     Machined 4px default / 2px micro / 6px modals
+   Typography: Inter (UI) + JetBrains Mono (tabular-nums metrics & coordinates)
+   ============================================================================ */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --ui-selected-bg: #213b3c;
+  --ui-selected-ink: #b6e5db;
+  --ui-selected-edge: #416668;
+
+  /* Exact Precision Breadboard Engineering Tonal Surface Ladder */
+  --surface: #000000;
+  --surface-container-lowest: #050505;
+  --surface-container-low: #0a0a0a;
+  --surface-container: #0e0e0e;
+  --surface-container-high: #141414;
+  --surface-container-highest: #1c1b1b;
+  --surface-overlay: #1a1a1a;
+  --surface-overlay-active: #201f1f;
+  --surface-overlay-hover: #2a2a2a;
+
+  /* Exact design.md Semantic Ink & Border Tokens */
+  --on-surface: #e5e2e1;
+  --on-surface-strong: #ffffff;
+  --on-surface-variant: #c4c7c8;
+  --on-surface-muted: #888888;
+  --outline: #8e9192;
+  --outline-variant: #444748;
+  --primary: #ffffff;
+  --on-primary: #1a1c1c;
+  --error: #ffb4ab;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+
+  /* Mapped App Surfaces (Level 0 Void -> Level 3 Overlays) */
+  --bg-bench: #0c1115;
+  --bg-panel: #141b20;
+  --bg-surface: #182026;
+  --bg-card: #1c262c;
+  --bg-elevated: #253137;
+  --bg-glass: #182026; /* Solid opaque tonal shelf — zero blur haze */
+  --bg-inset: #101619;
+  --bg-input: #101619;
+  --bg-hover: #212d33;
+  --bg-active: #2a393e;
+
+  /* Crisp 1px Solid Hairlines & Structural Borders */
+  --border-hairline: #2b353a;
+  --border-subtle: #242e33;
+  --border-strong: #39454b;
+  --border-overlay: #47555a;
+  --border-outline: #444748;
+  --border-focus: #ffffff;
+
+  /* Typography Ink */
+  --text-primary: #e2e9e8;
+  --text-strong: #ffffff;
+  --text-secondary: #bdc8c9;
+  --text-muted: #96a5a8;
+  --text-inverse: #000000;
+
+  /* Monochrome UI Active Primary (Inverted Stark White / Jet Black) */
+  --accent-primary: #ffffff;
+  --accent-on-primary: #000000;
+  --accent-primary-soft: #1f1f1f;
+
+  /* Functional Signal & Fault Accents (Strictly for simulation/instrument signals) */
+  --accent-orange: #ffffff; /* UI chrome stays monochrome */
+  --accent-orange-soft: #1f1f1f;
+  --accent-amber: #eab308;
+  --accent-amber-soft: rgba(234, 179, 8, 0.14);
+  --accent-cyan: #7dd3fc; /* Scope CH2 high-contrast cool trace */
+  --accent-cyan-soft: rgba(125, 211, 252, 0.14);
+  --accent-emerald: #10b981;
+  --accent-emerald-soft: rgba(16, 185, 129, 0.14);
+  --accent-coral: #ffb4ab;
+  --accent-coral-soft: #93000a;
+  --accent-blue: #60a5fa;
+  --accent-blue-soft: rgba(96, 165, 250, 0.14);
+
+  /* Precision Breadboard Matrix Palette (Default in Dark Mode) */
+  --bb-prec-body: #232c31;
+  --bb-prec-edge: #364147;
+  --bb-prec-trench: #192126;
+  --bb-prec-hole: #101619;
+  --bb-prec-hole-border: #414c51;
+  --bb-prec-hole-metal: #526066;
+  --bb-prec-silk: #b0bec1;
+  --bb-prec-rail-line: #2e2e2e;
+  --bb-prec-rail-pos: #d3867f;
+  --bb-prec-rail-neg: #89abc8;
+
+  /* Classic Ivory ABS Breadboard Palette (Optional 1-click toggle) */
+  --bb-body: #e8e5dd;
+  --bb-body-edge: #cfc9bc;
+  --bb-body-shadow: rgba(0, 0, 0, 0.45);
+  --bb-trench: #d6d1c5;
+  --bb-trench-inner: #bcb6a8;
+  --bb-hole-outer: #25272d;
+  --bb-hole-inner: #111216;
+  --bb-hole-metal: #82868f;
+  --bb-silk: #4b4d54;
+  --bb-rail-pos: #dc2626;
+  --bb-rail-neg: #2563eb;
+  --bb-dot-grid: #222c31;
+
+  /* Recessed Instrument Displays (#050505 well + #141414 graticules) */
+  --screen-bg: #050505;
+  --screen-grid: #141414;
+  --screen-grid-major: #242424;
+  --lcd-bg: #0e171b;
+  --lcd-text: #ffffff;
+  --lcd-dim: #333333;
+
+  /* ZERO Diffuse Drop Shadows — Pure Tonal Layering + 1px Borders */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-float: none;
+  --bevel-inset: none;
+
+  /* Typography Stacks */
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Machined Industrial Radii (2px micro / 4px default / 6px modals) */
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-default: 4px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-pill: 4px;
+
+  /* Canvas-First Layout Metrics */
+  --topbar-height: 48px;
+  --palette-width: 248px;
+  --inspector-width: 284px;
+  --launcher-height: 36px;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --ui-selected-bg: #e0efec;
+  --ui-selected-ink: #17534d;
+  --ui-selected-edge: #92b8af;
+
+  /* Architectural Monochrome Drafting Sheet Companion */
+  --surface: #f5f5f4;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #ffffff;
+  --surface-container: #fafaf9;
+  --surface-container-high: #ebebea;
+  --surface-container-highest: #e5e5e4;
+  --surface-overlay: #ffffff;
+  --surface-overlay-active: #e5e5e4;
+  --surface-overlay-hover: #f0f0ef;
+
+  --on-surface: #131313;
+  --on-surface-strong: #000000;
+  --on-surface-variant: #444748;
+  --on-surface-muted: #737373;
+  --outline: #a3a3a3;
+  --outline-variant: #d4d4d4;
+  --primary: #131313;
+  --on-primary: #ffffff;
+  --error: #b91c1c;
+  --error-container: #fee2e2;
+  --on-error-container: #7f1d1d;
+
+  --bg-bench: #f5f5f4;
+  --bg-panel: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-card: #fafaf9;
+  --bg-elevated: #ebebea;
+  --bg-glass: #ffffff;
+  --bg-inset: #f0f0ef;
+  --bg-input: #ffffff;
+  --bg-hover: #ebebea;
+  --bg-active: #e5e5e4;
+
+  --border-hairline: #d4d4d4;
+  --border-subtle: #e5e5e4;
+  --border-strong: #a3a3a3;
+  --border-overlay: #a3a3a3;
+  --border-outline: #737373;
+  --border-focus: #131313;
+
+  --text-primary: #131313;
+  --text-strong: #000000;
+  --text-secondary: #444748;
+  --text-muted: #737373;
+  --text-inverse: #ffffff;
+
+  --accent-primary: #131313;
+  --accent-on-primary: #ffffff;
+  --accent-primary-soft: #e5e5e4;
+
+  --accent-orange: #131313;
+  --accent-orange-soft: #e5e5e4;
+  --accent-amber: #b45309;
+  --accent-amber-soft: rgba(180, 83, 9, 0.12);
+  --accent-cyan: #0369a1;
+  --accent-cyan-soft: rgba(3, 105, 161, 0.12);
+  --accent-emerald: #047857;
+  --accent-emerald-soft: rgba(4, 120, 87, 0.12);
+  --accent-coral: #b91c1c;
+  --accent-coral-soft: #fee2e2;
+  --accent-blue: #1d4ed8;
+  --accent-blue-soft: rgba(29, 78, 216, 0.12);
+
+  /* Precision Breadboard in Light Mode (Architectural Graphite/Ceramic) */
+  --bb-prec-body: #ffffff;
+  --bb-prec-edge: #a3a3a3;
+  --bb-prec-trench: #ebebea;
+  --bb-prec-hole: #1a1a1a;
+  --bb-prec-hole-border: #d4d4d4;
+  --bb-prec-hole-metal: #737373;
+  --bb-prec-silk: #525252;
+  --bb-prec-rail-line: #d4d4d4;
+  --bb-prec-rail-pos: #994c42;
+  --bb-prec-rail-neg: #446e94;
+
+  /* Classic Ivory ABS Breadboard Palette */
+  --bb-body: #fbfaf7;
+  --bb-body-edge: #d4d0c5;
+  --bb-body-shadow: rgba(0, 0, 0, 0.1);
+  --bb-trench: #e6e2d8;
+  --bb-trench-inner: #cbc5b7;
+  --bb-hole-outer: #262626;
+  --bb-hole-inner: #141414;
+  --bb-hole-metal: #888888;
+  --bb-silk: #4b4d55;
+  --bb-rail-pos: #dc2626;
+  --bb-rail-neg: #2563eb;
+  --bb-dot-grid: #d4d4d4;
+
+  /* Recessed Instrument Displays stay high-contrast dark obsidian glass */
+  --screen-bg: #050505;
+  --screen-grid: #141414;
+  --screen-grid-major: #242424;
+  --lcd-bg: #0a0a0a;
+  --lcd-text: #ffffff;
+  --lcd-dim: #333333;
+
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-float: none;
+  --bevel-inset: none;
+}

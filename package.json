@@ -1,0 +1,32 @@
+{
+  "name": "protolab-simulator",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "bun --hot dev.ts",
+    "build": "bun check && bun run build.ts",
+    "android:debug": "bun run build && bun android/gradle.ts assembleDebug",
+    "android:release": "bun run build && bun android/gradle.ts assembleRelease",
+    "android:install": "bun run build && bun android/gradle.ts installRelease",
+    "compile:aot": "bun run build && bun build --compile --bytecode --minify --asset=dist ./server.ts --outfile=dist-aot/protolab.exe",
+    "start": "bun run server.ts",
+    "preview": "bun run server.ts",
+    "test": "bun test",
+    "test:watch": "bun test --watch"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zustand": "^5.0.5"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2"
+  },
+  "packageManager": "bun@1.4.5"
+}

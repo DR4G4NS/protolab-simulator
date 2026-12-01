@@ -1,0 +1,711 @@
+/* ============================================================================
+   ProtoLab Workbench — Precision Breadboard Engineering (design.md)
+   Philosophy: Strict Monochrome Technical Minimalism, Pure Tonal Layering,
+   Crisp 1px Solid Borders, Machined 4px Radii, ZERO Diffuse Drop Shadows
+   ============================================================================ */
+
+.workbench-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  background-color: var(--bg-bench);
+  touch-action: none;
+  contain: layout style paint;
+}
+
+/* Single GPU-accelerated viewport transform container (updated via DOM ref, 0 React renders) */
+.workbench-stage-transform {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.workbench-svg-layer {
+  position: absolute;
+  left: -80px;
+  top: -80px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.workbench-svg-layer > g {
+  pointer-events: auto;
+}
+
+.workbench-overlay-canvas {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Top-center contextual mode banner — machined 4px, crisp 1px border, zero shadow */
+.workbench-mode-pill {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: var(--radius-default);
+  background: var(--surface-container-high);
+  border: 1px solid var(--border-focus);
+  box-shadow: none;
+  font-size: 11.5px;
+  color: var(--on-surface-strong);
+  z-index: 18;
+  pointer-events: auto;
+}
+
+.workbench-mode-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.workbench-mode-pill kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-strong);
+  color: var(--on-surface-variant);
+}
+
+.workbench-mode-cancel {
+  margin-left: 2px;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  transition: background-color 0.1s ease, color 0.1s ease, border-color 0.1s ease;
+}
+
+.workbench-mode-cancel:hover {
+  background: var(--ui-selected-bg);
+  color: var(--ui-selected-ink);
+  border-color: var(--ui-selected-edge);
+}
+
+/* Imperatively-updated top-left Hole / Pin / Wire HUD — #050505 recessed well */
+.workbench-hole-hud {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  display: none;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: var(--radius-default);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-outline);
+  box-shadow: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface-strong);
+  z-index: 14;
+  pointer-events: none;
+}
+
+.workbench-hole-hud.visible {
+  display: inline-flex;
+}
+
+.workbench-hole-swatch {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: none;
+}
+
+.workbench-hole-coord {
+  font-weight: 600;
+  color: var(--on-surface-strong);
+  text-transform: uppercase;
+}
+
+.workbench-hole-sep {
+  color: var(--on-surface-muted);
+}
+
+.workbench-hole-volt {
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+
+/* ============================================================================
+   Machined Bottom-Center Floating Tool Bar (#0a0a0a / #141414, 1px #2e2e2e, 4px)
+   Active buttons strictly inverted: #ffffff bg + #000000 text (zero glow/shadow)
+   ============================================================================ */
+
+.workbench-dock-pill {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 5px;
+  border-radius: var(--radius-default);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  box-shadow: none;
+  z-index: 18;
+  max-width: calc(100% - 20px);
+  width: max-content;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.workbench-view {
+  position: relative;
+}
+
+.workbench-view summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.workbench-view summary::-webkit-details-marker {
+  display: none;
+}
+
+.workbench-view-menu {
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 2px;
+  min-width: 188px;
+  max-height: min(260px, 44dvh);
+  overflow: auto;
+  padding: 6px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-overlay);
+  border-radius: var(--radius-md);
+}
+
+.workbench-view-zoom { display: none; }
+
+.workbench-view-menu .workbench-pill-btn {
+  justify-content: flex-start;
+  min-height: 32px;
+}
+
+.workbench-view-menu [aria-pressed='true'] {
+  background: var(--bg-active);
+  color: var(--text-strong);
+}
+
+.workbench-coordinate-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.workbench-coordinate-form input {
+  width: 70px;
+  height: 27px;
+  padding: 0 5px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+}
+
+.workbench-coordinate-error,
+.workbench-view-message,
+.workbench-hint {
+  padding: 5px 9px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-overlay);
+  border-radius: var(--radius-default);
+}
+
+.workbench-coordinate-error {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  color: var(--error);
+}
+
+.workbench-view-message,
+.workbench-hint {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 24px);
+  z-index: 9;
+  font-size: 12px;
+}
+
+.workbench-hint {
+  top: 12px;
+  color: var(--text-secondary);
+}
+
+button.workbench-hint:hover {
+  color: var(--text-strong);
+  border-color: var(--border-focus);
+}
+
+.workbench-view-message {
+  bottom: 112px;
+  color: var(--error);
+}
+
+.workbench-part-detail {
+  display: none;
+  pointer-events: none;
+  text-anchor: middle;
+  font: 600 9px var(--font-mono);
+  fill: var(--bb-prec-silk);
+  paint-order: stroke;
+  stroke: var(--bb-prec-body);
+  stroke-width: 2.5px;
+}
+
+.workbench-stage-transform[data-detail='true'] .workbench-part-detail {
+  display: inline;
+}
+
+.workbench-stage-transform[data-finish='classic'] .workbench-part-detail {
+  fill: var(--bb-silk);
+  stroke: var(--bb-body);
+}
+
+.workbench-switch-control:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 3px;
+}
+
+.workbench-map-legends {
+  position: absolute;
+  right: 12px;
+  bottom: 63px;
+  max-width: calc(100% - 24px);
+  z-index: 10;
+  display: grid;
+  gap: 3px;
+  padding: 6px 9px;
+  font: 11px var(--font-mono);
+  color: var(--text-secondary);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-overlay);
+  border-radius: var(--radius-default);
+  pointer-events: none;
+}
+
+.workbench-map-legends div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.workbench-map-legends i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 3px;
+}
+
+@media (max-width: 900px) {
+  .workbench-mode-pill, .workbench-hint {
+    top: 58px;
+  }
+}
+
+@media (max-width: 560px) {
+  .workbench-view-zoom {
+    display: flex;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .workbench-dock-pill > .icon-only { display: none; }
+  .workbench-dock-pill {
+    padding-inline: 3px;
+    gap: 1px;
+    bottom: 8px;
+  }
+
+  .workbench-dock-pill .workbench-pill-btn,
+  .workbench-dock-pill .workbench-wire-dot-btn {
+    height: 44px;
+    min-width: 38px;
+  }
+
+  .workbench-dock-pill .workbench-pill-kbd,
+  .workbench-dock-pill .workbench-pill-sep,
+  .workbench-dock-pill .workbench-label-wide,
+  .workbench-dock-pill .workbench-zoom-readout {
+    display: none;
+  }
+
+  .workbench-mode-pill {
+    width: calc(100% - 24px);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .workbench-map-legends {
+    bottom: 65px;
+  }
+}
+
+.workbench-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  border: 1px solid transparent;
+  transition: background-color 0.1s ease, color 0.1s ease, border-color 0.1s ease;
+  white-space: nowrap;
+}
+
+.workbench-pill-btn.icon-only {
+  width: 28px;
+  padding: 0;
+}
+
+.workbench-pill-btn:hover {
+  background: var(--bg-hover);
+  color: var(--on-surface-strong);
+  border-color: var(--border-strong);
+}
+
+/* Inverted stark monochrome active state */
+.workbench-pill-btn.active,
+.workbench-pill-btn.active-amber,
+.workbench-pill-btn.active-emerald {
+  background: var(--ui-selected-bg);
+  color: var(--ui-selected-ink);
+  border-color: var(--ui-selected-edge);
+}
+
+.workbench-pill-btn.active .workbench-pill-kbd,
+.workbench-pill-btn.active-amber .workbench-pill-kbd,
+.workbench-pill-btn.active-emerald .workbench-pill-kbd {
+  color: inherit;
+  opacity: 0.72;
+}
+
+.workbench-pill-btn.active-thermal {
+  background: var(--error-container);
+  color: var(--on-error-container);
+  border-color: var(--error);
+}
+
+.workbench-pill-kbd {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--on-surface-muted);
+  margin-left: 1px;
+}
+
+.workbench-pill-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--border-hairline);
+  margin: 0 3px;
+  flex-shrink: 0;
+}
+
+.workbench-zoom-readout {
+  min-width: 38px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface-strong);
+  padding: 0 2px;
+}
+
+/* Wire color & style popover anchored inside tool bar */
+.workbench-wire-color-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.workbench-wire-dot-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+}
+
+.workbench-wire-dot-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.workbench-wire-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid var(--outline);
+}
+
+.workbench-wire-popover {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  min-width: 176px;
+  border-radius: var(--radius-default);
+  background: var(--surface-container-high);
+  border: 1px solid var(--border-overlay);
+  box-shadow: none;
+  z-index: 25;
+}
+
+.workbench-wire-popover-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-muted);
+}
+
+.workbench-wire-swatches-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.workbench-wire-styles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+
+.workbench-wire-style-btn {
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-strong);
+  transition: all 0.1s ease;
+}
+
+.workbench-wire-style-btn:hover {
+  color: var(--on-surface-strong);
+  border-color: var(--outline);
+}
+
+.workbench-wire-style-btn.active {
+  background: var(--ui-selected-bg);
+  color: var(--ui-selected-ink);
+  border-color: var(--ui-selected-edge);
+}
+
+.workbench-wire-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  transition: transform 0.1s ease, border-color 0.1s ease;
+}
+
+.workbench-wire-swatch:hover {
+  transform: scale(1.12);
+  border-color: var(--outline);
+}
+
+.workbench-wire-swatch.active {
+  border-color: var(--border-focus);
+  transform: scale(1.14);
+}
+
+/* ============================================================================
+   Machined Right-Click Context Menu (#141414, 1px #333333, 4px radius, 0 shadow)
+   ============================================================================ */
+
+.workbench-ctx-menu {
+  position: fixed;
+  width: 242px;
+  padding: 5px;
+  border-radius: var(--radius-default);
+  background: var(--surface-container-high);
+  border: 1px solid var(--border-overlay);
+  box-shadow: none;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.workbench-ctx-header {
+  padding: 4px 8px 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-strong);
+  border-bottom: 1px solid var(--border-hairline);
+  margin-bottom: 2px;
+}
+
+.workbench-ctx-subhead {
+  padding: 4px 8px 2px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-muted);
+}
+
+.workbench-ctx-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 11.5px;
+  color: var(--on-surface);
+  text-align: left;
+  transition: background-color 0.08s ease, color 0.08s ease;
+}
+
+.workbench-ctx-item:hover {
+  background: var(--accent-primary);
+  color: var(--accent-on-primary);
+}
+
+.workbench-ctx-item:hover kbd {
+  color: inherit;
+  opacity: 0.72;
+}
+
+.workbench-ctx-item.accent {
+  background: var(--error-container);
+  color: var(--on-error-container);
+  border: 1px solid var(--error);
+  font-weight: 600;
+}
+
+.workbench-ctx-item.danger {
+  color: var(--error);
+}
+
+.workbench-ctx-item.danger:hover {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+
+.workbench-ctx-item kbd {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--on-surface-muted);
+}
+
+.workbench-ctx-sep {
+  height: 1px;
+  background: var(--border-hairline);
+  margin: 4px 2px;
+}
+
+.workbench-ctx-swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  padding: 4px 8px 6px;
+}
+
+.workbench-ctx-probe-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  padding: 4px 4px 2px;
+}
+
+.workbench-ctx-style-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  padding: 4px 4px 6px;
+}
+
+.workbench-ctx-probe-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--on-surface-variant);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-strong);
+  transition: all 0.08s ease;
+}
+
+.workbench-ctx-probe-chip:hover {
+  color: var(--on-surface-strong);
+  border-color: var(--outline);
+}
+
+.workbench-ctx-probe-chip.active {
+  background: var(--ui-selected-bg);
+  color: var(--ui-selected-ink);
+  border-color: var(--ui-selected-edge);
+}
+
+.workbench-ctx-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.workbench-loupe {
+  position: absolute; width: 124px; height: 124px; border-radius: 50%; overflow: hidden;
+  z-index: 8; pointer-events: none; background: var(--surface-container-high);
+  border: 2px solid var(--accent-coral); box-shadow: 0 3px 12px #0007;
+}
+.workbench-loupe[data-valid="true"] { border-color: var(--accent-emerald); }
+.workbench-loupe canvas { width: 100%; height: 100%; }
+.workbench-loupe i { position: absolute; inset: 0; background:
+  linear-gradient(currentColor,currentColor) center / 18px 1px no-repeat,
+  linear-gradient(currentColor,currentColor) center / 1px 18px no-repeat; }
+.workbench-loupe output { position: absolute; bottom: 6px; left: 9px; right: 9px;
+  text-align: center; font: 10px/1.15 monospace; background: #181818e8; color: white; padding: 2px; }
+
+.workbench-dock-pill .workbench-pill-btn { min-height: var(--touch-target); min-width: var(--touch-target); }

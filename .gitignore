@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-aot/
+*.exe
+
+# Android / Gradle
+android/.gradle/
+android/.kotlin/
+android/**/build/
+android/local.properties
+android/app/src/main/assets/www/
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & temp files
+*.log
+*.tmp
+*.tsbuildinfo
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml

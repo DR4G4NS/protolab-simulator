@@ -1,0 +1,13 @@
+<resources>
+    <color name="plate">#12181C</color>
+    <style name="ProtoLabTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/plate</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <style name="ProtoLabSplash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/plate</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/waveform</item>
+        <item name="postSplashScreenTheme">@style/ProtoLabTheme</item>
+    </style>
+    <item type="mipmap" name="ic_launcher_round">@mipmap/ic_launcher</item>
+</resources>

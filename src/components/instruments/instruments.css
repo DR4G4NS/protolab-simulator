@@ -1,0 +1,702 @@
+/* ============================================================================
+   ProtoLab Instruments Stylesheet — Precision Breadboard Engineering (design.md)
+   Recessed #050505 Display Wells + #141414 Graticules + Crisp 1px Borders
+   ZERO Drop Shadows · Inverted #ffffff / #000000 Active Tabs & Mode Chips
+   ============================================================================ */
+
+/* --- Collapsed 36px Level-1 Lab Instruments Launcher Bar --- */
+.pl-launcher-bar {
+  height: var(--launcher-height);
+  min-height: var(--launcher-height);
+  background: var(--bg-panel);
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  gap: 8px;
+  user-select: none;
+  z-index: 25;
+  contain: layout style;
+}
+
+.pl-launcher-pills {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+}
+
+.pl-launcher-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.pl-launcher-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--radius-default);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.pl-launcher-pill:hover {
+  background: var(--bg-hover);
+  border-color: var(--text-muted);
+  color: var(--text-strong);
+}
+
+.pl-launcher-readout {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+  color: var(--text-strong);
+}
+
+/* --- Expanded Instruments Dock --- */
+.pl-dock {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: relative;
+  user-select: none;
+  z-index: 25;
+  contain: layout style;
+  max-height: calc(100dvh - 178px);
+}
+
+.pl-dock-resize-handle {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  cursor: ns-resize;
+  z-index: 30;
+}
+
+.pl-dock-resize-handle:hover::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--primary);
+}
+
+.pl-dock-bar {
+  height: 36px;
+  min-height: 36px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--bg-panel);
+}
+
+.pl-dock-tabs {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+}
+
+.pl-dock-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.pl-dock-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--radius-default);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition: all 0.12s ease;
+}
+
+.pl-dock-tab:hover {
+  color: var(--text-strong);
+  background: var(--bg-hover);
+  border-color: var(--border-hairline);
+}
+
+/* Active Dock Tab — Inverted Monochrome (#ffffff / #000000) */
+.pl-dock-tab.is-active {
+  background: var(--ui-selected-bg);
+  color: var(--ui-selected-ink);
+  border-color: var(--ui-selected-edge);
+  font-weight: 600;
+}
+
+.pl-dock-tab-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pl-dock-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  background: var(--bg-surface);
+}
+
+.pl-dock-pane {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  overflow-y: auto;
+  padding: 12px 16px;
+  background: var(--bg-surface);
+  contain: layout style;
+  container-type: inline-size;
+}
+
+.pl-dock-pane + .pl-dock-pane {
+  border-left: 1px solid var(--border-hairline);
+}
+
+/* Flat Architectural Instrument Columns */
+.pl-inst-grid {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  height: 100%;
+  min-height: 0;
+}
+
+.pl-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  height: 100%;
+  min-height: 0;
+}
+
+.pl-dual-unit {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pl-dual-unit + .pl-dual-unit {
+  padding-left: 16px;
+  border-left: 1px solid var(--border-hairline);
+}
+
+.pl-inst-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pl-inst-col + .pl-inst-col {
+  padding-left: 16px;
+  border-left: 1px solid var(--border-hairline);
+}
+
+/* Recessed #050505 Instrument Display Well (1px #2e2e2e, ZERO shadow) */
+.pl-lcd-bezel {
+  background: var(--lcd-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-default);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+/* Stark Monochrome Tabular-Nums Readout (mono-metric-lg scale) */
+.pl-lcd-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: #ffffff;
+}
+
+.pl-lcd-value.is-amber {
+  color: #ffffff;
+}
+
+.pl-lcd-value.is-orange {
+  color: #d4d4d4;
+}
+
+.pl-lcd-value.is-cyan {
+  color: #c4c7c8;
+}
+
+.pl-lcd-value.is-coral {
+  color: var(--error);
+}
+
+.pl-lcd-value.is-off {
+  color: #444748;
+}
+
+.pl-inst-section-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Segmented Hardware Switch — Inverted Monochrome Active */
+.pl-seg-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-hairline);
+  padding: 2px;
+  border-radius: var(--radius-default);
+}
+
+.pl-seg-btn {
+  flex: 1 1 auto;
+  min-width: 44px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.pl-seg-btn:hover {
+  color: var(--text-strong);
+  background: var(--bg-hover);
+}
+
+.pl-seg-btn.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+}
+
+/* Probe Badge Pill */
+.pl-probe-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: var(--radius-default);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  font-size: 11px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.pl-probe-btn:hover {
+  border-color: var(--outline);
+  background: var(--bg-hover);
+}
+
+.pl-probe-btn.is-picking {
+  border-color: var(--primary);
+  background: var(--bg-elevated);
+  color: var(--text-strong);
+}
+
+.pl-probe-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pl-psu-display { padding: 8px 12px; }
+.pl-psu-metric-label { color: #a4b4bb; font: 11px/1.5 var(--font-sans); }
+.pl-psu-display .pl-lcd-value { font-size: 24px; }
+.pl-psu-display .pl-lcd-value.is-off { color: #809098; }
+.pl-psu-display .pl-lcd-value.is-cyan { color: #b8d9d4; }
+.pl-psu-unit { margin-left: 4px; font: 12px var(--font-mono); }
+.pl-psu-mode {
+  color: var(--ui-selected-ink);
+  background: var(--ui-selected-bg);
+  border-radius: 3px;
+  padding: 2px 5px;
+  font: 10px var(--font-mono);
+}
+.pl-psu-mode.is-limited { color: var(--error); background: var(--error-container); }
+@container (max-width: 580px) {
+  .pl-psu-grid { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .pl-psu-grid > .pl-dual-unit + .pl-dual-unit {
+    padding: 12px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--border-hairline);
+  }
+}
+/* Power Output Machined Tactile Switch */
+.pl-power-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--radius-default);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  color: var(--text-muted);
+  transition: all 0.12s ease;
+}
+
+.pl-power-switch:hover {
+  border-color: var(--outline);
+  color: var(--text-strong);
+}
+
+.pl-power-switch.is-on {
+  background: var(--ui-selected-bg);
+  border-color: var(--ui-selected-edge);
+  color: var(--ui-selected-ink);
+}
+
+.pl-power-switch.is-cc {
+  background: var(--error-container);
+  border-color: var(--error);
+  color: var(--on-error-container);
+}
+
+/* Oscilloscope & Logic Canvas Frame (#050505 well, 1px #2e2e2e border, ZERO shadow) */
+.pl-scope-layout {
+  display: flex;
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+}
+
+.pl-scope-screen-col {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+
+.pl-scope-canvas-wrap {
+  flex: 1 1 auto;
+  min-height: 118px;
+  background: var(--screen-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-default);
+  position: relative;
+  overflow: hidden;
+  contain: strict;
+}
+
+.pl-scope-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pl-scope-measurements {
+  display: grid;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  background: var(--screen-bg);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-default);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+
+.pl-scope-controls {
+  width: 240px;
+  min-width: 220px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  padding-left: 12px;
+  border-left: 1px solid var(--border-hairline);
+}
+
+.pl-meter-message {
+  margin: 0;
+  color: #ffc477;
+  font-size: 12px;
+}
+
+.pl-logic-capture-info {
+  color: #d4d4d8;
+}
+
+.pl-logic-controls {
+  width: 242px;
+  min-width: 222px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.pl-scope-screen-col[hidden] {
+  display: none;
+}
+
+.pl-response-panel {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: auto;
+  padding: 8px;
+  background: var(--screen-bg);
+  color: #e6e6e6;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-default);
+}
+
+.pl-response-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.pl-response-heading > span, .pl-response-panel > p, .pl-response-plots span {
+  color: #b7b7b7;
+  font-size: 11px;
+}
+
+.pl-response-heading .pl-btn {
+  background: #161616;
+  color: #fff;
+  border-color: #484848;
+}
+
+.pl-response-heading .pl-btn:hover:not(:disabled) {
+  background: #282828;
+  border-color: #858585;
+}
+
+.pl-response-plots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 10px;
+}
+
+.pl-response-chart {
+  display: block;
+  width: 100%;
+}
+
+.pl-response-chart line {
+  stroke: #373737;
+}
+
+.pl-response-chart text {
+  fill: #b7b7b7;
+  font: 10px var(--font-mono);
+}
+
+@media (max-width: 700px) {
+  .pl-launcher-bar {
+    min-height: 51px;
+    padding-inline: 6px;
+  }
+  .pl-launcher-pills {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: 100%;
+    gap: 3px;
+  }
+  .pl-launcher-pill {
+    min-width: 0;
+    height: 44px;
+    padding-inline: 2px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    font-size: clamp(8px, 2.4vw, 11px);
+  }
+  .pl-launcher-label, .pl-launcher-readout, .pl-launcher-pill .pl-dock-tab-dot,
+  .pl-dock-tabs, .pl-dock-compare-label {
+    display: none;
+  }
+  .pl-dock-bar {
+    min-height: 46px;
+    padding-inline: 8px;
+  }
+  .pl-dock-bar .pl-mini-select, .pl-dock-bar .pl-dock-action {
+    min-height: 34px;
+  }
+  .pl-dock-pane {
+    padding: 8px;
+  }
+  .pl-scope-layout {
+    flex-direction: column;
+    height: auto;
+    gap: 8px;
+  }
+  .pl-response-panel {
+    flex: 0 0 auto;
+  }
+  .pl-logic-layout .pl-scope-screen-col {
+    order: -1;
+  }
+  .pl-logic-controls {
+    width: 100%;
+    min-width: 0;
+  }
+  .pl-scope-controls {
+    width: 100%;
+    min-width: 0;
+    overflow: visible;
+    border-left: 0;
+    border-top: 1px solid var(--border-hairline);
+    padding: 8px 0 0;
+  }
+  .pl-scope-canvas-wrap {
+    min-height: 150px;
+  }
+}
+
+.pl-scope-ch-block {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.pl-ctrl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.pl-mini-select {
+  height: 24px;
+  padding: 0 6px;
+  border-radius: var(--radius-default);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  color: var(--text-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.pl-mini-select:focus {
+  outline: none;
+  border-color: var(--border-focus);
+}
+
+/* Logic State Pills — Crisp Monochrome Inversion */
+.pl-logic-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.pl-logic-pill.state-H {
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+}
+
+.pl-logic-pill.state-L {
+  background: var(--bg-inset);
+  color: var(--text-muted);
+  border: 1px solid var(--border-hairline);
+}
+
+.pl-logic-pill.state-Z {
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px dashed var(--outline-variant);
+}
+
+.pl-psu-number { width: 5.3em; text-align: right; font: inherit; }
+.pl-scope-cursor { position: absolute; inset-block: 0; width: 23px; transform: translateX(-50%);
+  touch-action: none; cursor: ew-resize; display: flex; align-items: flex-end; justify-content: center;
+  color: white; font: 11px monospace; background: linear-gradient(#ddd9,#ddd9) center / 1px 100% no-repeat; }
+@media (pointer: coarse) {
+  .pl-dock-tab, .pl-launcher-pill, .pl-dock-bar, .pl-launcher-bar, .pl-dock input[type="range"] { min-height: 40px; }
+  .pl-dock input[type="range"]::-webkit-slider-thumb { min-width: 22px; min-height: 22px; }
+}
+[data-platform="android"] :is(.pl-dock-tab, .pl-launcher-pill, .pl-dock-bar, .pl-launcher-bar, .pl-dock input[type="range"]) { min-height: 40px; }
+[data-platform="android"] .pl-dock input[type="range"]::-webkit-slider-thumb { min-width: 22px; min-height: 22px; }
+.pl-dock-resize-handle::before { content: ""; position: absolute; left: 35%; right: 35%; bottom: 0; height: var(--touch-target, 0px); }
+.pl-scope-screen-col { flex: 1 1 0; }
+
+
+.pl-voltage-cursor {
+  position: absolute;
+  inset-inline: 0;
+  height: 23px;
+  transform: translateY(-50%);
+  touch-action: none;
+  cursor: ns-resize;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: #97e3fc;
+  font: 11px monospace;
+  background: linear-gradient(#81c5df99,#81c5df99) center / 100% 1px no-repeat;
+}
